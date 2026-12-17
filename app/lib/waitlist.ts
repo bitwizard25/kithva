@@ -11,6 +11,7 @@ export const WAITLIST_CITIES = [
 export const WAITLIST_INTERESTS = [
   "Mixed Cohort",
   "Female-Only Cohort",
+  "Male-Only Cohort",
   "Investor or Partner Inquiry",
 ] as const;
 

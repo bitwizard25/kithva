@@ -27,7 +27,7 @@ const steps = [
 ];
 
 const trustCards = [
-  { title: "Verified identity, always", icon: ShieldCheck, body: "Every traveler verifies through DigiLocker before joining a group. Female-only cohorts offer another way to travel with peace of mind." },
+  { title: "Verified identity, always", icon: ShieldCheck, body: "Every traveler verifies through DigiLocker before joining a group. Choose mixed, female-only, or male-only cohorts to travel the way you feel most comfortable." },
   { title: "Your money stays safe", icon: Banknote, body: "Your trip share is reserved in your own bank until the group confirms. If the trip doesn’t fill, the reservation is released automatically." },
   { title: "Community accountability", icon: HeartHandshake, body: "After each trip, peer ratings recognize respectful, punctual co-travelers and help keep the Kithva community welcoming." },
 ];
@@ -50,34 +50,45 @@ export function Hero() {
     <section id="top" className="hero-section">
       <div className="hero-inner">
         <div className="hero-copy">
-          <div className="hero-pill"><span className="pulse-dot" /> Reimagining weekend travel in India</div>
-          <h1 className="font-serif">Travel together. <span>Without the group chat chaos.</span></h1>
-          <p className="hero-description">Kithva connects verified solo travelers into small groups of 4 to 6, locks everyone’s commitment upfront, and takes care of the booking—so your weekend plans actually leave the chat.</p>
+          <p className="hero-eyebrow">Small-group weekend travel · India</p>
+          <h1 className="font-serif">
+            Travel together. <em className="hero-italic">Without the group chat chaos.</em>
+          </h1>
+          <p className="hero-description">
+            Kithva connects verified solo travelers into small groups of 4 to 6, locks everyone’s commitment upfront, and takes care of the booking—so your weekend plans actually leave the chat.
+          </p>
           <div className="hero-actions">
-            <a className="button-quiet" href="#mission">Read our story <ArrowDownRight aria-hidden="true" /></a>
+            <a className="hero-btn-primary" href="#waitlist">
+              Request early access <ArrowRight aria-hidden="true" />
+            </a>
+            <a className="hero-btn-secondary" href="#mission">
+              Read our story <ArrowDownRight aria-hidden="true" />
+            </a>
           </div>
           <div className="proof-row" aria-label="Kithva travel promises">
             <span><BadgeCheck aria-hidden="true" />Verified travelers only</span>
             <span><LockKeyhole aria-hidden="true" />Zero flaking</span>
-            <span><UsersRound aria-hidden="true" />Female-only trips available</span>
+            <span><UsersRound aria-hidden="true" />Mixed, female-only &amp; male-only</span>
           </div>
         </div>
-        <div className="hero-art" aria-label="A preview of a Kithva weekend trip">
-          <div className="hero-photo-wrap">
-            <img src="/images/hampi-editorial.png" alt="First light over Hampi’s ancient stone temple and granite landscape" className="hero-photo" />
-            <div className="photo-shade" />
-            <div className="photo-caption"><span className="caption-kicker">A weekend, together</span><strong>Hampi, Karnataka</strong><span>Friday departure · 2 nights</span></div>
-            <div className="cohort-stamp"><Compass aria-hidden="true" /><span>Small group<br />good to go</span></div>
-          </div>
-          <div className="cohort-card">
-            <div className="cohort-top"><span className="cohort-status"><span /> A trip with people like you</span><span className="cohort-count">4–6</span></div>
-            <div className="cohort-track" aria-hidden="true"><span /><span /><span /><span /></div>
-            <div className="cohort-bottom"><span><UsersRound aria-hidden="true" /> Small group, shared plans</span><span className="cohort-price">2N <small>/ 3D</small></span></div>
-          </div>
-          <div className="orbit-note"><span className="orbit-icon"><HeartHandshake aria-hidden="true" /></span><span><strong>Plans that happen.</strong><small>Less chat. More out there.</small></span></div>
+        <div className="hero-media">
+          <figure className="hero-figure">
+            <div className="hero-photo-frame">
+              <img
+                src="/images/hampi-editorial.png"
+                alt="First light over Hampi’s ancient stone temple and granite landscape"
+                className="hero-photo"
+              />
+            </div>
+            <figcaption className="hero-caption">
+              <span className="hero-caption-place">
+                <strong>Hampi, Karnataka</strong> <span>· Friday departure, 2N/3D</span>
+              </span>
+              <span className="hero-caption-meta font-mono">4–6 verified travelers</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
-      <div className="hero-bottomline"><span>Good weekends are better together</span><span>India · 2026</span></div>
     </section>
   );
 }
@@ -183,7 +194,7 @@ export function CorridorsSection() {
               <div className="corridor-card-top"><span className="duration-tag">{trip.duration}</span><Compass aria-hidden="true" /></div>
               <img className="corridor-photo" src={trip.image} alt={trip.alt} loading="lazy" />
               <div className="corridor-place"><h3>{trip.place}</h3><p>{trip.type}</p></div>
-              <div className="corridor-card-bottom"><span><UsersRound aria-hidden="true" /> 4–6 travelers</span><strong>Female-only option</strong></div>
+              <div className="corridor-card-bottom"><span><UsersRound aria-hidden="true" /> 4–6 travelers</span><strong>Mixed · Female · Male</strong></div>
             </article>
           ))}
         </div>
