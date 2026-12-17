@@ -240,11 +240,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .waitlist-step { color: #94a3b8; font-size: 10px; font-weight: 500; letter-spacing: .08em; }
 .waitlist-form { display: grid; gap: 18px; margin-top: 24px; }
 .waitlist-field { display: grid; gap: 7px; }
-.waitlist-field label, .waitlist-fieldset legend { color: var(--navy); font-size: 12px; font-weight: 600; letter-spacing: -.01em; padding: 0; }
+.waitlist-field > label, .waitlist-fieldset > legend { color: var(--navy); font-size: 12px; font-weight: 600; letter-spacing: -.01em; padding: 0; }
 .waitlist-fieldset { border: 0; margin: 0; padding: 0; }
 .waitlist-field input[type="text"],
 .waitlist-field input[type="email"],
 .waitlist-field select { width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--navy); font-size: 13px; transition: border-color .15s ease, box-shadow .15s ease; }
+.waitlist-field select { line-height: 44px; cursor: pointer; }
 .waitlist-field input::placeholder { color: #94a3b8; }
 .waitlist-field input[type="text"]:focus,
 .waitlist-field input[type="email"]:focus,
