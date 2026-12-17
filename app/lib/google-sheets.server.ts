@@ -1,7 +1,45 @@
 import { createSign } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import type { WaitlistSubmission } from "./waitlist";
 
 export const DEFAULT_GOOGLE_SHEET_ID = "1q4_Lpf-36PJeuByKi5Axt7vUDcQL4IsEPA5ZJJpSUHs";
+
+/** Reads `.env` in local Node environments where `dotenv` is not preloaded. */
+function readEnvValue(key: string): string | undefined {
+  const fromProcess = process.env[key]?.trim();
+  if (fromProcess) {
+    return fromProcess;
+  }
+
+  try {
+    const envPath = resolve(process.cwd(), ".env");
+    if (!existsSync(envPath)) {
+      return undefined;
+    }
+    const content = readFileSync(envPath, "utf8");
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) {
+        continue;
+      }
+      const eqIndex = line.indexOf("=");
+      if (eqIndex <= 0) {
+        continue;
+      }
+      const name = line.slice(0, eqIndex).trim();
+      if (name !== key) {
+        continue;
+      }
+      const value = line.slice(eqIndex + 1).trim().replace(/^(['"])(.*)\1$/, "$2");
+      return value || undefined;
+    }
+  } catch {
+    // Ignore filesystem errors in restricted serverless runtimes.
+  }
+
+  return undefined;
+}
 
 function base64UrlEncode(input: string | Buffer): string {
   return Buffer.from(input)
@@ -56,10 +94,10 @@ async function appendViaServiceAccount(
   submission: WaitlistSubmission,
   submittedAt: string,
 ): Promise<void> {
-  let clientEmail = process.env.GOOGLE_CLIENT_EMAIL?.trim();
-  let privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n").trim();
+  let clientEmail = readEnvValue("GOOGLE_CLIENT_EMAIL");
+  let privateKey = readEnvValue("GOOGLE_PRIVATE_KEY")?.replace(/\\n/g, "\n").trim();
 
-  const rawJson = process.env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim();
+  const rawJson = readEnvValue("GOOGLE_SERVICE_ACCOUNT_JSON");
   if (rawJson) {
     const parsed = JSON.parse(rawJson) as { client_email?: string; private_key?: string };
     clientEmail = parsed.client_email?.trim() || clientEmail;
@@ -70,8 +108,8 @@ async function appendViaServiceAccount(
     throw new Error("Google service account credentials are incomplete.");
   }
 
-  const sheetId = process.env.GOOGLE_SHEET_ID?.trim() || DEFAULT_GOOGLE_SHEET_ID;
-  const sheetRange = process.env.GOOGLE_SHEET_RANGE?.trim() || "Sheet1!A:E";
+  const sheetId = readEnvValue("GOOGLE_SHEET_ID") || DEFAULT_GOOGLE_SHEET_ID;
+  const sheetRange = readEnvValue("GOOGLE_SHEET_RANGE") || "Sheet1!A:E";
   const accessToken = await fetchGoogleAccessToken(clientEmail, privateKey);
 
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${encodeURIComponent(sheetRange)}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
@@ -98,7 +136,7 @@ async function appendViaAppsScript(
   submission: WaitlistSubmission,
   submittedAt: string,
 ): Promise<void> {
-  const secret = process.env.GOOGLE_SHEETS_WEBHOOK_SECRET?.trim();
+  const secret = readEnvValue("GOOGLE_SHEETS_WEBHOOK_SECRET");
   const response = await fetch(webhookUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -133,7 +171,7 @@ async function appendViaAppsScript(
 /** Appends a validated waitlist submission to the configured Google Sheet backend. */
 export async function appendWaitlistSubmission(submission: WaitlistSubmission): Promise<void> {
   const submittedAt = new Date().toISOString();
-  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+  const webhookUrl = readEnvValue("GOOGLE_SHEETS_WEBHOOK_URL");
 
   if (webhookUrl) {
     await appendViaAppsScript(webhookUrl, submission, submittedAt);
@@ -141,8 +179,8 @@ export async function appendWaitlistSubmission(submission: WaitlistSubmission): 
   }
 
   if (
-    process.env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim() ||
-    (process.env.GOOGLE_CLIENT_EMAIL?.trim() && process.env.GOOGLE_PRIVATE_KEY?.trim())
+    readEnvValue("GOOGLE_SERVICE_ACCOUNT_JSON") ||
+    (readEnvValue("GOOGLE_CLIENT_EMAIL") && readEnvValue("GOOGLE_PRIVATE_KEY"))
   ) {
     await appendViaServiceAccount(submission, submittedAt);
     return;
