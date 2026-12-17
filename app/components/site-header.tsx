@@ -1,10 +1,10 @@
 import { Compass } from "lucide-react";
 
 const links = [
-  ["Vision", "#mission"],
+  ["Vision & Mission", "#mission"],
   ["How It Works", "#how-it-works"],
-  ["Safety", "#safety"],
-  ["Escapes", "#escapes"],
+  ["Safety First", "#safety"],
+  ["Weekend Escapes", "#escapes"],
 ];
 
 export function SiteHeader() {

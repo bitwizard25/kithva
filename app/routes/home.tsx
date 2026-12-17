@@ -3,11 +3,30 @@ import { KithvaSite } from "../components/kithva-site";
 import { appendWaitlistSubmission } from "../lib/google-sheets.server";
 import { validateWaitlistFormData, type WaitlistActionResult } from "../lib/waitlist";
 
-export const meta: MetaFunction = () => [
-  { title: "Kithva — Weekend trips, made together" },
-  { name: "description", content: "Meet verified solo travelers, find your small group, and make weekend escapes from Hyderabad and Bengaluru happen." },
-  { name: "theme-color", content: "#0A1628" },
-];
+export const meta: MetaFunction = () => {
+  const title = "Kithva — Travel Together, Without the Group Chat Chaos";
+  const description =
+    "Meet verified solo travelers, find your small group, and make weekend escapes from Hyderabad and Bengaluru happen.";
+  const image = "/images/hampi-editorial.webp";
+  const imageAlt = "Travelers overlooking Hampi boulder ridges at golden hour";
+
+  return [
+    { title },
+    { name: "description", content: description },
+    { name: "theme-color", content: "#0A1628" },
+    { property: "og:type", content: "website" },
+    { property: "og:site_name", content: "Kithva" },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:image", content: image },
+    { property: "og:image:alt", content: imageAlt },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: image },
+    { name: "twitter:image:alt", content: imageAlt },
+  ];
+};
 
 export async function action({ request }: ActionFunctionArgs) {
   const formData = await request.formData();

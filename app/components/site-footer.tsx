@@ -4,6 +4,7 @@ const footerLinks = [
   ["Vision & Mission", "#mission"],
   ["How It Works", "#how-it-works"],
   ["Safety", "#safety"],
+  ["Weekend Escapes", "#escapes"],
   ["Early Access", "#waitlist"],
 ];
 

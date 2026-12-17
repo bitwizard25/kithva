@@ -6,8 +6,21 @@ import {
   WAITLIST_INTERESTS,
   type WaitlistActionResult,
 } from "../lib/waitlist";
+import { Reveal } from "./reveal";
 
-export function WaitlistSection() {
+interface WaitlistSectionProps {
+  selectedCity: string;
+  selectedInterest: string;
+  onCityChange: (city: string) => void;
+  onInterestChange: (interest: string) => void;
+}
+
+export function WaitlistSection({
+  selectedCity,
+  selectedInterest,
+  onCityChange,
+  onInterestChange,
+}: WaitlistSectionProps) {
   const fetcher = useFetcher<WaitlistActionResult>();
   const formRef = useRef<HTMLFormElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -33,14 +46,15 @@ export function WaitlistSection() {
   return (
     <section className="section waitlist-section" id="waitlist">
       <div className="section-inner">
-        <div className="waitlist-card">
+        <Reveal>
+          <div className="waitlist-card">
           <div className="waitlist-copy">
             <div>
               <p className="eyebrow">The first Friday is closer than you think</p>
               <h2>Be part of our first Friday cohorts.</h2>
               <p className="waitlist-description">
-                Tell us where you want to start. We&apos;re welcoming early solo travelers in
-                Hyderabad and Bengaluru, and conversations with ecosystem partners and investors.
+                Tell us where you&apos;re based and which group style fits you best. We&apos;re welcoming
+                solo travelers across Hyderabad, Bengaluru, and upcoming cities.
               </p>
               <ul className="waitlist-meta" aria-label="Launch details">
                 <li>
@@ -132,7 +146,8 @@ export function WaitlistSection() {
                   <select
                     id="waitlist-city"
                     name="city"
-                    defaultValue=""
+                    value={selectedCity}
+                    onChange={(event) => onCityChange(event.target.value)}
                     required
                     aria-invalid={Boolean(fieldErrors?.city)}
                   >
@@ -157,7 +172,14 @@ export function WaitlistSection() {
                   <div className="waitlist-radio-group">
                     {WAITLIST_INTERESTS.map((option) => (
                       <label key={option} className="waitlist-radio-pill">
-                        <input type="radio" name="interest" value={option} required />
+                        <input
+                          type="radio"
+                          name="interest"
+                          value={option}
+                          checked={selectedInterest === option}
+                          onChange={() => onInterestChange(option)}
+                          required
+                        />
                         <span className="waitlist-radio-dot" aria-hidden="true" />
                         <span>{option}</span>
                       </label>
@@ -187,7 +209,8 @@ export function WaitlistSection() {
               </fetcher.Form>
             )}
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
