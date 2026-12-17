@@ -221,14 +221,56 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .founder-contact-links svg { width: 13px; height: 13px; }
 .founder-bottom { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 15px; border-top: 1px solid var(--line); color: #8491a2; font-family: "JetBrains Mono", monospace; font-size: 8px; letter-spacing: .04em; text-transform: uppercase; }
 
-.google-form-section { padding-top: 81px; padding-bottom: 100px; background: var(--canvas); }
-.google-form-card { display: grid; grid-template-columns: .93fr 1.07fr; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); }
-.google-form-copy { display: flex; min-height: 390px; flex-direction: column; align-items: start; justify-content: center; padding: clamp(31px, 5vw, 58px); background: var(--navy); color: var(--paper); }
-.google-form-copy .eyebrow { color: #a8c0ff; }
-.google-form-copy h2 { max-width: 390px; margin: 0; font-size: clamp(36px, 4vw, 49px); font-weight: 700; line-height: 1.13; letter-spacing: -.065em; text-wrap: balance; }
-.google-form-copy > p:not(.eyebrow) { max-width: 380px; margin: 19px 0 0; color: #b4c0d2; font-size: 12px; line-height: 1.8; }
- .google-form-embed { min-width: 0; min-height: 680px; background: var(--paper); }
- .google-form-embed iframe { display: block; width: 100%; height: 680px; border: 0; background: var(--paper); }
+.waitlist-section { padding-top: 81px; padding-bottom: 100px; background: var(--canvas); scroll-margin-top: 78px; }
+.waitlist-card { display: grid; grid-template-columns: .93fr 1.07fr; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); }
+.waitlist-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding: clamp(32px, 5vw, 56px); background: var(--navy); color: var(--paper); }
+.waitlist-copy .eyebrow { color: #a8c0ff; }
+.waitlist-copy h2 { max-width: 390px; margin: 0; font-size: clamp(34px, 4vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -.06em; text-wrap: balance; }
+.waitlist-description { max-width: 390px; margin: 18px 0 0; color: #b4c0d2; font-size: 13px; line-height: 1.75; }
+.waitlist-meta { display: grid; gap: 11px; margin: 28px 0 0; padding: 0; list-style: none; }
+.waitlist-meta li { display: flex; align-items: center; gap: 10px; color: #d5e0ef; font-size: 12px; font-weight: 500; }
+.waitlist-meta svg { width: 15px; height: 15px; color: #8daeff; flex: 0 0 auto; }
+.waitlist-arrow-btn { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgb(255 255 255 / 16%); border-radius: 50%; background: rgb(255 255 255 / 3%); color: #b4c0d2; cursor: pointer; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.waitlist-arrow-btn svg { width: 16px; height: 16px; }
+.waitlist-arrow-btn:hover { border-color: rgb(255 255 255 / 35%); background: rgb(255 255 255 / 8%); color: var(--paper); }
+
+.waitlist-form-panel { display: flex; flex-direction: column; padding: clamp(28px, 4.5vw, 48px); background: var(--paper); }
+.waitlist-form-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.waitlist-badge { color: var(--blue); font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600; letter-spacing: .12em; }
+.waitlist-step { color: #94a3b8; font-size: 10px; font-weight: 500; letter-spacing: .08em; }
+.waitlist-form { display: grid; gap: 18px; margin-top: 24px; }
+.waitlist-field { display: grid; gap: 7px; }
+.waitlist-field label, .waitlist-fieldset legend { color: var(--navy); font-size: 12px; font-weight: 600; letter-spacing: -.01em; padding: 0; }
+.waitlist-fieldset { border: 0; margin: 0; padding: 0; }
+.waitlist-field input[type="text"],
+.waitlist-field input[type="email"],
+.waitlist-field select { width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--navy); font-size: 13px; transition: border-color .15s ease, box-shadow .15s ease; }
+.waitlist-field input::placeholder { color: #94a3b8; }
+.waitlist-field input[type="text"]:focus,
+.waitlist-field input[type="email"]:focus,
+.waitlist-field select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgb(37 99 235 / 12%); }
+.waitlist-field select:invalid { color: #94a3b8; }
+.waitlist-radio-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.waitlist-radio-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: #516178; font-size: 11px; font-weight: 500; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.waitlist-radio-pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.waitlist-radio-dot { width: 13px; height: 13px; border: 1.5px solid #cbd5e1; border-radius: 50%; flex: 0 0 auto; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+.waitlist-radio-pill:has(input:checked) { border-color: var(--blue); background: rgb(37 99 235 / 6%); color: var(--navy); font-weight: 600; }
+.waitlist-radio-pill:has(input:checked) .waitlist-radio-dot { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 2.5px var(--paper); }
+.waitlist-radio-pill:has(input:focus-visible) { outline: 3px solid rgb(37 99 235 / 25%); outline-offset: 1px; }
+.waitlist-error { color: #dc2626; font-size: 11px; font-weight: 500; }
+.waitlist-banner-error { margin: 0; padding: 10px 12px; border: 1px solid #fecaca; border-radius: 8px; background: #fef2f2; color: #b91c1c; font-size: 12px; line-height: 1.5; }
+.waitlist-submit { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; margin-top: 4px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--blue); color: var(--paper); font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s ease, transform .15s ease; }
+.waitlist-submit svg { width: 16px; height: 16px; }
+.waitlist-submit:hover:not(:disabled) { background: #1d4ed8; }
+.waitlist-submit:disabled { opacity: .7; cursor: wait; }
+.waitlist-footnote { margin: 0; color: #8492a6; font-size: 10px; }
+.waitlist-success { display: flex; flex: 1; flex-direction: column; align-items: start; justify-content: center; gap: 14px; padding: 28px 0; }
+.waitlist-success-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: #eef3ff; color: var(--blue); }
+.waitlist-success-icon svg { width: 22px; height: 22px; }
+.waitlist-success h3 { margin: 0; color: var(--navy); font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
+.waitlist-success p { margin: 0; color: var(--muted-ink); font-size: 13px; line-height: 1.7; }
+.waitlist-reset-btn { margin-top: 6px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); color: var(--navy); font-size: 12px; font-weight: 600; cursor: pointer; }
+.waitlist-reset-btn:hover { border-color: #cbd5e1; background: #f1f5f9; }
 
 .site-footer { padding: 45px max(32px, calc((100vw - 1120px) / 2)) 17px; background: var(--navy); color: var(--paper); }
 .footer-main { display: flex; align-items: start; justify-content: space-between; gap: 40px; padding-bottom: 33px; }
@@ -315,12 +357,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .founder-note > p { font-size: 11px; }
   .founder-signature small { max-width: 250px; line-height: 1.5; }
   .founder-bottom { font-size: 7px; }
-  .google-form-section { padding-top: 34px; padding-bottom: 72px; }
-  .google-form-card { grid-template-columns: 1fr; }
-  .google-form-copy { min-height: 300px; padding: 30px 24px; }
-  .google-form-copy h2 { font-size: clamp(36px, 9vw, 45px); }
-  .google-form-embed { min-height: 640px; }
- .google-form-embed iframe { height: 640px; }
+  .waitlist-section { padding-top: 34px; padding-bottom: 72px; }
+  .waitlist-card { grid-template-columns: 1fr; }
+  .waitlist-copy { padding: 30px 24px; }
+  .waitlist-copy h2 { font-size: clamp(32px, 8.5vw, 42px); }
+  .waitlist-form-panel { padding: 26px 22px; }
 
   .site-footer { padding: 34px 19px 15px; }
   .footer-main { flex-direction: column; gap: 23px; padding-bottom: 25px; }

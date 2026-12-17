@@ -5,6 +5,7 @@ const links = [
   ["How It Works", "#how-it-works"],
   ["Safety First", "#safety"],
   ["Weekend Escapes", "#escapes"],
+  ["Early Access", "#waitlist"],
 ];
 
 export function SiteHeader() {

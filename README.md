@@ -25,7 +25,7 @@ Planning weekend getaways solo or in ad-hoc chats usually breaks down over solo 
   - **How It Works (`#how-it-works`)** four-step onboarding and commitment flow
   - **Safety First (`#safety`)** verification, payment-reservation, and peer-accountability pillars
   - **Interactive Weekend Escapes (`#escapes`)** departure-city switcher (`From Hyderabad` ↔ `From Bengaluru`) featuring Hampi, Gokarna, Araku Valley, Coorg, and Wayanad
-- **Interest Capture (`#google-form`)** ([`app/components/google-form-notice.tsx`](app/components/google-form-notice.tsx)) — Embedded weekend trip interest form
+- **Early Access Waitlist (`#waitlist`)** ([`app/components/waitlist-section.tsx`](app/components/waitlist-section.tsx), [`app/lib/google-sheets.server.ts`](app/lib/google-sheets.server.ts)) — Minimal waitlist form (`Full name`, `Email address`, `Where are you based?`, `I'm interested in`) backed by a React Router server `action` that appends rows to Google Sheets
 - **Header & Footer** ([`app/components/site-header.tsx`](app/components/site-header.tsx), [`app/components/site-footer.tsx`](app/components/site-footer.tsx)) — Sticky navigation, responsive mobile bar, and direct contact links
 - **Security Headers & SSR** ([`app/root.tsx`](app/root.tsx), [`react-router.config.ts`](react-router.config.ts)) — Server-side rendering enabled with security response headers (`X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security`, `Permissions-Policy`)
 
@@ -46,13 +46,16 @@ Planning weekend getaways solo or in ad-hoc chats usually breaks down over solo 
 kithva/
 ├── app/
 │   ├── components/
-│   │   ├── google-form-notice.tsx   # Embedded interest form section
 │   │   ├── kithva-site.tsx          # Main page composition
 │   │   ├── landing-sections.tsx     # Hero, Mission, How It Works, Safety, Escapes
 │   │   ├── site-footer.tsx          # Footer navigation & contact links
-│   │   └── site-header.tsx          # Sticky top header & section links
+│   │   ├── site-header.tsx          # Sticky top header & section links
+│   │   └── waitlist-section.tsx     # Early Access waitlist form
+│   ├── lib/
+│   │   ├── google-sheets.server.ts  # Server-side Google Sheets append helper
+│   │   └── waitlist.ts              # Shared waitlist options & form validation
 │   ├── routes/
-│   │   └── home.tsx                 # Index route & page metadata
+│   │   └── home.tsx                 # Index route, metadata & waitlist action
 │   ├── globals.css                  # Theme tokens, layout & responsive styles
 │   ├── root.tsx                     # Root HTML layout, fonts & security headers
 │   └── routes.ts                    # Route configuration
@@ -62,6 +65,8 @@ kithva/
 │   └── utils.ts                     # Classname merge helper (`cn`)
 ├── public/
 │   └── images/                      # Destination photography (Hampi, Gokarna, Araku, Coorg, Wayanad)
+├── .env.example                     # Google Sheets environment variable template
+├── google-apps-script.gs            # Apps Script webhook handler for Google Sheets
 ├── react-router.config.ts           # React Router SSR configuration
 ├── vite.config.ts                   # Vite + Tailwind v4 + React Router plugins
 ├── tsconfig.json                    # TypeScript configuration
@@ -85,6 +90,16 @@ pnpm dev
 ```
 
 The development server starts on `http://localhost:3000`.
+
+### Connect the Waitlist Form to Google Sheets
+
+Copy `.env.example` to `.env` and configure **one** of the two server options:
+
+1. **Google Apps Script Web App (Recommended):**
+   - Open your Google Sheet → **Extensions → Apps Script**
+   - Paste [`google-apps-script.gs`](google-apps-script.gs), deploy as a **Web app** (*Execute as: Me*, *Who has access: Anyone*), and set `GOOGLE_SHEETS_WEBHOOK_URL` in `.env`.
+2. **Google Sheets API Service Account:**
+   - Share your Google Sheet with the service account email as **Editor**, then set `GOOGLE_SHEET_ID` and `GOOGLE_SERVICE_ACCOUNT_JSON` (or `GOOGLE_CLIENT_EMAIL` + `GOOGLE_PRIVATE_KEY`) in `.env`.
 
 ### Available Scripts
 
